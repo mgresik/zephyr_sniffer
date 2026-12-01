@@ -16,6 +16,7 @@ from PySide6.QtWidgets import (
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor
+from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QFileDialog, QMessageBox
 
 from serial.tools import list_ports
@@ -67,6 +68,33 @@ class MainWindow(QMainWindow):
 
         main_layout = QVBoxLayout(central_widget)
 
+        # HEADER
+
+        header_layout = QHBoxLayout()
+
+        logo_path = (
+            Path(__file__).resolve().parent.parent
+            / "assets"
+            / "esp32_debug_console_logo_40.png"
+        )
+
+        self.logo_label = QLabel()
+        self.logo_label.setPixmap(QPixmap(str(logo_path)))
+        self.logo_label.setFixedSize(40, 40)
+        self.logo_label.setScaledContents(True)
+
+        self.title_label = QLabel("ESP32 Debug Console")
+        self.title_label.setStyleSheet("""
+            font-size: 18px;
+            font-weight: bold;
+        """)
+
+        header_layout.addWidget(self.logo_label)
+        header_layout.addWidget(self.title_label)
+        header_layout.addStretch()
+
+        main_layout.addLayout(header_layout)
+        
         # CONNECTION PANEL
 
         connection_layout = QHBoxLayout()
